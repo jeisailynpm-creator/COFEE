@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Quisqueya</title>
+<style>
+  :root{
+    --cafe:#4a2c17; --cafe2:#7a4a2a; --crema:#f7efe4; --dorado:#c98a2b;
+    --verde:#2f6b4f; --rojo:#b3361f; --texto:#2b2018; --blanco:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--crema);color:var(--texto);line-height:1.6}
+  h1,h2,h3{font-family:Georgia,serif;color:var(--cafe)}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  section h2{font-size:2rem;margin-bottom:8px}
+  .sub{color:var(--cafe2);margin-bottom:28px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:var(--cafe);color:var(--crema);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;max-width:1100px;margin:0 auto}
+  .logo{font-size:1.4rem;font-weight:bold;letter-spacing:.5px}
+  .logo span{color:var(--dorado)}
+  nav{display:flex;gap:16px;flex-wrap:wrap;font-family:system-ui,sans-serif;font-size:.92rem}
+  nav a{text-decoration:none;opacity:.9}
+  nav a:hover{opacity:1;color:var(--dorado)}
+  .acciones{display:flex;gap:8px;align-items:center;font-family:system-ui,sans-serif}
+  .btn{font-family:system-ui,sans-serif;border:none;border-radius:8px;padding:9px 16px;font-size:.9rem;cursor:pointer;background:var(--dorado);color:#fff;font-weight:600}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.sec{background:transparent;border:1px solid var(--crema);color:var(--crema)}
+  .btn.verde{background:var(--verde)}
+  .btn.rojo{background:var(--rojo)}
+  .btn.peq{padding:5px 10px;font-size:.8rem}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .modo{font-size:.75rem;padding:3px 10px;border-radius:99px;background:var(--verde);color:#fff}
+  .modo.admin{background:var(--rojo)}
+
+  /* Hero */
+  .hero{background:linear-gradient(rgba(40,20,8,.65),rgba(40,20,8,.75)),
+        repeating-linear-gradient(45deg,#6b4226 0 14px,#5a351d 14px 28px);
+        color:#fff;text-align:center;padding:110px 20px}
+  .hero h1{color:#fff;font-size:3rem;margin-bottom:12px}
+  .hero p{max-width:600px;margin:0 auto 24px;font-size:1.15rem;opacity:.95}
+
+  /* Historia */
+  .historia{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
+  .historia p{margin-bottom:14px}
+  .datos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .dato{background:var(--blanco);border-radius:12px;padding:18px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .dato b{display:block;font-size:1.8rem;color:var(--dorado)}
+  .dato small{font-family:system-ui,sans-serif;color:var(--cafe2)}
+
+  /* Productos */
+  .fondo-blanco{background:var(--blanco)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+  .card{background:var(--crema);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1);display:flex;flex-direction:column}
+  .card .img{height:130px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:linear-gradient(135deg,#e8d5bb,#d2b48c)}
+  .card .cuerpo{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:1.15rem}
+  .card p{font-size:.92rem;flex:1}
+  .precio{font-family:system-ui,sans-serif;font-size:1.3rem;font-weight:700;color:var(--cafe)}
+  .stock{font-family:system-ui,sans-serif;font-size:.82rem;padding:3px 10px;border-radius:99px;display:inline-block;width:fit-content;background:#dcefe4;color:var(--verde)}
+  .stock.bajo{background:#fdecc8;color:#8a5a00}
+  .stock.agotado{background:#f6d6d0;color:var(--rojo)}
+  .fila{display:flex;gap:8px;align-items:center}
+  .fila input[type=number]{width:64px}
+
+  /* Carrito */
+  .carrito{background:var(--crema);border-radius:14px;padding:22px;margin-top:34px;box-shadow:0 2px 10px rgba(0,0,0,.1);font-family:system-ui,sans-serif}
+  .carrito h3{font-family:Georgia,serif;margin-bottom:12px}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #e0d0b8;flex-wrap:wrap}
+  .total{font-size:1.3rem;font-weight:700;margin:14px 0;text-align:right}
+
+  /* Info y contacto */
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .caja{background:var(--blanco);border-radius:14px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .caja h3{margin-bottom:12px}
+  .caja ul{list-style:none;font-family:system-ui,sans-serif}
+  .caja li{padding:7px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:12px}
+  .caja li:last-child{border:none}
+  label{display:block;font-family:system-ui,sans-serif;font-size:.85rem;margin:10px 0 4px;color:var(--cafe2)}
+  input,textarea,select{width:100%;padding:9px 11px;border:1px solid #cdb99c;border-radius:8px;font-size:.95rem;font-family:system-ui,sans-serif;background:#fff}
+  textarea{min-height:100px;resize:vertical}
+  .msg{font-family:system-ui,sans-serif;margin-top:10px;font-size:.9rem;color:var(--verde)}
+
+  /* Admin */
+  #panelAdmin{display:none;background:#fff7f4;border-top:4px solid var(--rojo)}
+  #panelAdmin.on{display:block}
+  table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.88rem;background:#fff;border-radius:10px;overflow:hidden}
+  th,td{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:middle}
+  th{background:var(--cafe);color:#fff}
+  td input{padding:6px}
+  .scroll{overflow-x:auto}
+  .resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px}
+  .sub2{margin:28px 0 10px}
+
+  /* Modo edición */
+  .editando [contenteditable]{outline:2px dashed var(--dorado);outline-offset:3px;cursor:text;border-radius:4px}
+  .editando [contenteditable]:hover{background:#fff3d6}
+  .editando [contenteditable]:focus{background:#fff8e6;outline-style:solid}
+  .aviso-edicion{background:#fff3d6;border:1px solid var(--dorado);border-radius:10px;padding:12px 16px;margin-bottom:22px;font-family:system-ui,sans-serif;font-size:.92rem}
+
+  /* Modal */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .overlay.on{display:flex}
+  .modal{background:#fff;border-radius:14px;padding:26px;max-width:360px;width:100%}
+  .modal h3{margin-bottom:6px}
+
+  footer{background:var(--cafe);color:var(--crema);text-align:center;padding:26px 20px;font-family:system-ui,sans-serif;font-size:.9rem}
+
+  @media(max-width:760px){
+    .historia,.dos{grid-template-columns:1fr}
+    .hero h1{font-size:2.2rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo">☕ Café <span>Quisqueya</span></div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#historia">Quiénes somos</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#info">Información</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <span id="etiquetaModo" class="modo">Modo usuario</span>
+      <button class="btn sec peq" id="btnModo">Acceso administrador</button>
+    </div>
+  </div>
+</header>
+
+<!-- INICIO -->
+<div class="hero" id="inicio">
+  <h1>Café Quisqueya</h1>
+  <p>Café dominicano de montaña, tostado artesanalmente y entregado fresco a tu puerta.</p>
+  <a href="#tienda"><button class="btn">Ver productos</button></a>
+</div>
+
+<!-- HISTORIA -->
+<section id="historia">
+  <div class="wrap historia">
+    <div>
+      <h2>Quiénes somos</h2>
+      <p class="sub">Tres generaciones cultivando café con orgullo.</p>
+      <p>Café Quisqueya nació en 2005 en las montañas de Jarabacoa, cuando la familia Rodríguez decidió vender directamente la cosecha de su pequeña finca en lugar de entregarla a intermediarios.</p>
+      <p>Lo que empezó con un puesto de domingo en el mercado hoy es una tostaduría en Santo Domingo que trabaja de la mano con más de 30 pequeños caficultores, pagando precios justos y cuidando cada grano desde la siembra hasta la taza.</p>
+      <p><b>Nuestra misión:</b> llevar a cada hogar dominicano, y al mundo, el sabor auténtico de nuestras montañas.</p>
+    </div>
+    <div class="datos">
+      <div class="dato"><b>2005</b><small>Año de fundación</small></div>
+      <div class="dato"><b>30+</b><small>Caficultores aliados</small></div>
+      <div class="dato"><b>100%</b><small>Café dominicano</small></div>
+      <div class="dato"><b>5,000+</b><small>Clientes felices</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIENDA -->
+<section id="tienda" class="fondo-blanco">
+  <div class="wrap">
+    <h2>Tienda en línea</h2>
+    <p class="sub">Elige tus productos, agrégalos al carrito y confirma tu pedido.</p>
+    <div class="grid" id="productos"></div>
+
+    <div class="carrito">
+      <h3>🛒 Tu carrito</h3>
+      <div id="carrito"></div>
+      <div class="total" id="total"></div>
+      <div id="datosCompra" style="display:none">
+        <label for="cNombre">Nombre completo</label>
+        <input id="cNombre" placeholder="Tu nombre">
+        <label for="cDir">Dirección de entrega</label>
+        <input id="cDir" placeholder="Calle, sector, ciudad">
+        <br><br>
+        <button class="btn verde" id="btnComprar">Confirmar pedido</button>
+        <button class="btn rojo" id="btnVaciar">Vaciar carrito</button>
+      </div>
+      <div class="msg" id="msgCompra"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFORMACIÓN -->
+<section id="info">
+  <div class="wrap dos">
+    <div class="caja">
+      <h3>📍 Información del negocio</h3>
+      <ul>
+        <li><span>Nombre comercial</span><b>Café Quisqueya SRL</b></li>
+        <li><span>Dirección</span><b>Av. Ejemplo #123, Santo Domingo</b></li>
+        <li><span>Teléfono</span><b>(809) 555-0100</b></li>
+        <li><span>WhatsApp</span><b>(829) 555-0101</b></li>
+        <li><span>Correo</span><b>ventas@cafequisqueya.example</b></li>
+        <li><span>Métodos de pago</span><b>Efectivo, tarjeta, transferencia</b></li>
+        <li><span>Envíos</span><b>Todo el país en 24–72 h</b></li>
+      </ul>
+    </div>
+    <div class="caja">
+      <h3>🕒 Horario de atención</h3>
+      <ul>
+        <li><span>Lunes a viernes</span><b>8:00 AM – 6:00 PM</b></li>
+        <li><span>Sábado</span><b>9:00 AM – 4:00 PM</b></li>
+        <li><span>Domingo</span><b>Cerrado</b></li>
+      </ul>
+      <p style="margin-top:14px;font-family:system-ui,sans-serif;font-size:.9rem">Los pedidos en línea se reciben las 24 horas y se procesan el siguiente día hábil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="fondo-blanco">
+  <div class="wrap">
+    <h2>Contáctanos</h2>
+    <p class="sub">¿Dudas, pedidos al por mayor o comentarios? Escríbenos.</p>
+    <div class="caja" style="max-width:640px;background:var(--crema)">
+      <form id="formContacto">
+        <label for="fNombre">Nombre</label>
+        <input id="fNombre" required>
+        <label for="fCorreo">Correo electrónico</label>
+        <input id="fCorreo" type="email" required>
+        <label for="fAsunto">Asunto</label>
+        <select id="fAsunto">
+          <option>Consulta general</option>
+          <option>Pedido al por mayor</option>
+          <option>Seguimiento de pedido</option>
+          <option>Sugerencia o queja</option>
+        </select>
+        <label for="fMensaje">Mensaje</label>
+        <textarea id="fMensaje" required></textarea>
+        <br><br>
+        <button class="btn" type="submit">Enviar mensaje</button>
+        <div class="msg" id="msgContacto"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL ADMIN -->
+<section id="panelAdmin">
+  <div class="wrap">
+    <h2>🔧 Panel de administrador</h2>
+    <p class="sub">Gestiona productos, precios, inventario, pedidos y mensajes. Los cambios se guardan en este navegador.</p>
+    <div class="aviso-edicion">✏️ <b>Modo edición activo:</b> haz clic sobre cualquier texto de la página (título, historia, datos del negocio, horarios, contacto, pie de página) y escribe para cambiarlo. Se guarda automáticamente. Los productos se editan en la tabla de abajo.</div>
+
+    <div class="resumen" id="resumen"></div>
+
+    <h3 class="sub2">Productos e inventario</h3>
+    <div class="scroll"><table id="tablaAdmin"></table></div>
+
+    <h3 class="sub2">Agregar producto nuevo</h3>
+    <div class="caja">
+      <div class="dos" style="gap:18px">
+        <div>
+          <label for="nNombre">Nombre</label><input id="nNombre">
+          <label for="nPrecio">Precio (RD$)</label><input id="nPrecio" type="number" min="0">
+          <label for="nStock">Cantidad disponible</label><input id="nStock" type="number" min="0">
+        </div>
+        <div>
+          <label for="nEmoji">Ícono (emoji)</label><input id="nEmoji" value="☕" maxlength="2">
+          <label for="nDesc">Descripción</label><textarea id="nDesc" style="min-height:112px"></textarea>
+        </div>
+      </div>
+      <br><button class="btn verde" id="btnAgregar">Agregar producto</button>
+      <span class="msg" id="msgAdmin"></span>
+    </div>
+
+    <h3 class="sub2">Pedidos recibidos</h3>
+    <div class="scroll"><table id="tablaPedidos"></table></div>
+
+    <h3 class="sub2">Mensajes de contacto</h3>
+    <div class="scroll"><table id="tablaMensajes"></table></div>
+
+    <br>
+    <button class="btn rojo" id="btnReset">Restablecer datos de ejemplo</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Café Quisqueya · Hecho con ❤️ en República Dominicana
+</footer>
+
+<!-- Modal de acceso admin -->
+<div class="overlay" id="modalAdmin">
+  <div class="modal">
+    <h3>Acceso administrador</h3>
+    <p style="font-family:system-ui,sans-serif;font-size:.88rem;color:var(--cafe2)">Contraseña de demostración: <b>admin123</b></p>
+    <label for="clave">Contraseña</label>
+    <input id="clave" type="password">
+    <div class="msg" id="msgClave" style="color:var(--rojo)"></div>
+    <br>
+    <button class="btn verde" id="btnEntrar">Entrar</button>
+    <button class="btn sec" style="color:var(--cafe);border-color:var(--cafe)" id="btnCancelar">Cancelar</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const CLAVE_ADMIN = 'admin123';          // Cambia esta contraseña
+  const K = {prod:'cq_productos', ped:'cq_pedidos', msg:'cq_mensajes'};
+
+  const EJEMPLO = [
+    {id:1,nombre:'Café Molido Tradicional 1 lb',precio:420,stock:40,emoji:'☕',desc:'Bolsa de 1 libra (454 g) de café 100% dominicano con tueste medio y molido medio. Perfil equilibrado con notas de chocolate y caramelo, cuerpo medio y final dulce. Ideal para greca, colador de tela o cafetera eléctrica. Empacado con válvula de aroma para conservar su frescura; consumir preferiblemente dentro de 3 meses.'},
+    {id:2,nombre:'Café en Grano Premium 1 lb',precio:520,stock:25,emoji:'🫘',desc:'Bolsa de 1 libra (454 g) de grano entero 100% arábica cultivado en las alturas de Jarabacoa. Tueste oscuro e intenso, con notas a cacao amargo, nuez tostada y un toque ahumado. Para moler justo antes de preparar en espresso, prensa francesa o greca. Moler en casa conserva todo el aroma.'},
+    {id:3,nombre:'Café Descafeinado 1 lb',precio:480,stock:12,emoji:'🌿',desc:'Bolsa de 1 libra (454 g) de café molido descafeinado mediante un proceso natural con agua, sin solventes químicos. Conserva el sabor suave y achocolatado del café regular, con cuerpo ligero y sin amargor. Perfecto para disfrutar en la noche o para quienes cuidan su consumo de cafeína.'},
+    {id:4,nombre:'Cápsulas Espresso (caja de 20)',precio:650,stock:8,emoji:'📦',desc:'Caja con 20 cápsulas individuales de espresso compatibles con las máquinas de cápsulas más comunes del mercado. Cuerpo robusto, crema espesa y notas a caramelo oscuro. Cada cápsula está sellada al vacío para garantizar frescura y una taza consistente en cada preparación. Verifica la compatibilidad con tu máquina antes de comprar.'},
+    {id:5,nombre:'Taza Artesanal de Barro',precio:350,stock:0,emoji:'🍵',desc:'Taza de 10 oz moldeada y esmaltada a mano por artesanos dominicanos, por lo que cada pieza es única y puede variar ligeramente en forma y tono. Mantiene el calor del café por más tiempo y es apta para microondas. Lavar a mano para prolongar su vida útil.'},
+    {id:6,nombre:'Kit Regalo Degustación',precio:1250,stock:15,emoji:'🎁',desc:'El regalo perfecto para amantes del café. Incluye tres bolsas de media libra de cafés de origen distintos (tradicional, premium y suave), una taza artesanal de barro y una tarjeta de cata con notas de sabor. Presentado en caja de cartón reciclado lista para regalar.'},
+    {id:7,nombre:'Café Molido Suave 1 lb',precio:430,stock:35,emoji:'☕',desc:'Bolsa de 1 libra (454 g) de café molido con tueste claro, de aroma floral, acidez ligera y cuerpo delicado, con notas a cítricos y miel. Muy agradable para el desayuno y para tomar sin azúcar. Recomendado para colador, cafetera de goteo o métodos de filtrado como V60.'},
+    {id:8,nombre:'Café Orgánico Certificado 1 lb',precio:590,stock:18,emoji:'🌱',desc:'Bolsa de 1 libra (454 g) de café arábica orgánico cultivado a más de 1,200 metros de altura, sin pesticidas ni fertilizantes químicos y bajo sombra de árboles nativos. Taza limpia y brillante con notas a frutos rojos y panela. Disponible en grano o molido (indícalo al confirmar tu pedido).'},
+    {id:9,nombre:'Café Instantáneo 200 g',precio:380,stock:50,emoji:'🥄',desc:'Frasco de 200 g de café soluble elaborado con granos 100% dominicanos, deshidratado en frío para conservar el sabor. Se disuelve en segundos en agua o leche caliente, y también sirve para café helado y postres. Rinde aproximadamente 100 tazas.'},
+    {id:10,nombre:'Cold Brew Listo para Tomar (botella 500 ml)',precio:220,stock:30,emoji:'🧊',desc:'Botella de 500 ml de café infusionado en frío durante 18 horas. Resultado suave, dulce y sin amargor, con bajo nivel de acidez. Se sirve directamente sobre hielo, con leche o con un chorrito de leche de coco. Mantener refrigerado y consumir dentro de 7 días después de abierto.'},
+    {id:11,nombre:'Greca Italiana de Aluminio (6 tazas)',precio:890,stock:14,emoji:'🫖',desc:'Cafetera clásica para estufa con capacidad para 6 tazas pequeñas (aprox. 300 ml). Cuerpo de aluminio con asa y tapa resistentes al calor. Prepara un café fuerte y aromático en menos de 5 minutos. Compatible con estufa de gas y eléctrica; no apta para inducción ni lavavajillas.'},
+    {id:12,nombre:'Prensa Francesa de Vidrio 600 ml',precio:1150,stock:9,emoji:'🥛',desc:'Cafetera de émbolo con capacidad de 600 ml (unas 4 tazas), jarra de vidrio borosilicato resistente al calor y estructura de acero inoxidable. Incluye filtro de malla fina que deja pasar los aceites naturales del café para una taza con más cuerpo. Fácil de armar, usar y limpiar.'},
+    {id:13,nombre:'Molinillo Manual de Café',precio:1650,stock:6,emoji:'⚙️',desc:'Molinillo manual con muelas cónicas de cerámica y ajuste de molienda desde espresso hasta prensa francesa. Capacidad para 30 g de grano (2 a 3 tazas), cuerpo de acero inoxidable y manivela desmontable que facilita llevarlo de viaje. Funciona sin electricidad y casi en silencio.'},
+    {id:14,nombre:'Chocolate de Cacao Dominicano (barra 100 g)',precio:280,stock:40,emoji:'🍫',desc:'Barra de 100 g de chocolate oscuro con 70% de cacao de la región de Duarte, elaborado con cacao fermentado y secado al sol. Sabor intenso con notas a frutos secos y un final ligeramente frutal. Se disfruta solo, derretido en el café o como ingrediente en postres. Conservar en lugar fresco y seco.'},
+    {id:15,nombre:'Termo Viajero Acero 450 ml',precio:950,stock:0,emoji:'🧳',desc:'Termo de acero inoxidable de doble pared al vacío con capacidad de 450 ml. Mantiene las bebidas calientes hasta 8 horas y frías hasta 12. Tapa hermética antiderrame, ajustable a portavasos de auto y con el logo grabado de Café Quisqueya. Libre de BPA.'},
+    {id:16,nombre:'Suscripción Mensual (2 libras)',precio:900,stock:20,emoji:'📅',desc:'Recibe cada mes dos libras de café recién tostado en la puerta de tu casa, con envío incluido a todo el país. Cada mes recibes una variedad distinta de nuestras selecciones (en grano o molido, tú eliges). Puedes pausar o cancelar en cualquier momento avisándonos con 5 días de anticipación. Precio por mes.'}
+  ];
+
+  // Almacenamiento seguro
+  const mem = {};
+  function leer(k, def){
+    try{ const v = localStorage.getItem(k); if(v) return JSON.parse(v); }catch(e){}
+    return k in mem ? mem[k] : def;
+  }
+  function guardar(k, v){
+    mem[k] = v;
+    try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
+  }
+
+  let productos = leer(K.prod, null) || JSON.parse(JSON.stringify(EJEMPLO));
+  let pedidos   = leer(K.ped, []);
+  let mensajes  = leer(K.msg, []);
+  let carrito   = {};   // {id: cantidad}
+  let esAdmin   = false;
+
+  const $ = id => document.getElementById(id);
+  const money = n => 'RD$ ' + Number(n).toLocaleString('es-DO');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function salvar(){ guardar(K.prod, productos); guardar(K.ped, pedidos); guardar(K.msg, mensajes); }
+
+  /* ---------- Tienda ---------- */
+  function estadoStock(p){
+    if(p.stock <= 0) return '<span class="stock agotado">Agotado</span>';
+    if(p.stock <= 10) return `<span class="stock bajo">¡Quedan solo ${p.stock}!</span>`;
+    return `<span class="stock">${p.stock} disponibles</span>`;
+  }
+
+  function pintarProductos(){
+    $('productos').innerHTML = productos.map(p => `
+      <div class="card">
+        <div class="img">${esc(p.emoji||'☕')}</div>
+        <div class="cuerpo">
+          <h3>${esc(p.nombre)}</h3>
+          <p>${esc(p.desc)}</p>
+          <div class="precio">${money(p.precio)}</div>
+          ${estadoStock(p)}
+          <div class="fila">
+            <input type="number" min="1" max="${p.stock}" value="1" id="q${p.id}" ${p.stock<=0?'disabled':''}>
+            <button class="btn" data-add="${p.id}" ${p.stock<=0?'disabled':''}>Agregar</button>
+          </div>
+        </div>
+      </div>`).join('') || '<p>No hay productos disponibles.</p>';
+  }
+
+  function pintarCarrito(){
+    const ids = Object.keys(carrito);
+    if(!ids.length){
+      $('carrito').innerHTML = '<p>Tu carrito está vacío.</p>';
+      $('total').textContent = '';
+      $('datosCompra').style.display = 'none';
+      return;
+    }
+    let total = 0;
+    $('carrito').innerHTML = ids.map(id => {
+      const p = productos.find(x => x.id == id); const q = carrito[id];
+      total += p.precio * q;
+      return `<div class="item"><span>${esc(p.nombre)} × ${q}</span>
+        <span><b>${money(p.precio*q)}</b> <button class="btn rojo peq" data-quitar="${id}">Quitar</button></span></div>`;
+    }).join('');
+    $('total').textContent = 'Total: ' + money(total);
+    $('datosCompra').style.display = 'block';
+  }
+
+  $('productos').addEventListener('click', e => {
+    const id = e.target.dataset.add; if(!id) return;
+    const p = productos.find(x => x.id == id);
+    let q = parseInt($('q'+id).value) || 1;
+    const ya = carrito[id] || 0;
+    if(ya + q > p.stock){ q = p.stock - ya; }
+    if(q <= 0){ $('msgCompra').textContent = 'Ya tienes todo el stock disponible de ese producto en el carrito.'; return; }
+    carrito[id] = ya + q;
+    $('msgCompra').textContent = '';
+    pintarCarrito();
+  });
+
+  $('carrito').addEventListener('click', e => {
+    const id = e.target.dataset.quitar; if(!id) return;
+    delete carrito[id]; pintarCarrito();
+  });
+
+  $('btnVaciar').onclick = () => { carrito = {}; pintarCarrito(); };
+
+  $('btnComprar').onclick = () => {
+    const nombre = $('cNombre').value.trim(), dir = $('cDir').value.trim();
+    if(!nombre || !dir){ $('msgCompra').style.color='var(--rojo)'; $('msgCompra').textContent='Completa tu nombre y dirección.'; return; }
+    let total = 0; const lineas = [];
+    for(const id of Object.keys(carrito)){
+      const p = productos.find(x => x.id == id);
+      if(carrito[id] > p.stock){ $('msgCompra').style.color='var(--rojo)'; $('msgCompra').textContent='Stock insuficiente de "'+p.nombre+'".'; return; }
+      total += p.precio * carrito[id];
+      lineas.push(carrito[id] + ' × ' + p.nombre);
+    }
+    for(const id of Object.keys(carrito)){
+      productos.find(x => x.id == id).stock -= carrito[id];
+    }
+    pedidos.unshift({n: Date.now().toString().slice(-6), fecha: new Date().toLocaleString('es-DO'), cliente: nombre, dir, items: lineas.join('; '), total});
+    salvar();
+    carrito = {};
+    $('cNombre').value = ''; $('cDir').value = '';
+    $('msgCompra').style.color = 'var(--verde)';
+    $('msgCompra').textContent = '✅ ¡Pedido confirmado! Total: ' + money(total) + '. Te contactaremos para coordinar la entrega.';
+    pintarTodo();
+  };
+
+  /* ---------- Contacto ---------- */
+  $('formContacto').addEventListener('submit', e => {
+    e.preventDefault();
+    mensajes.unshift({fecha: new Date().toLocaleString('es-DO'), nombre: $('fNombre').value, correo: $('fCorreo').value, asunto: $('fAsunto').value, texto: $('fMensaje').value});
+    salvar();
+    e.target.reset();
+    $('msgContacto').textContent = '✅ ¡Mensaje enviado! Te responderemos pronto.';
+    pintarAdmin();
+  });
+
+  /* ---------- Modo admin ---------- */
+  function ponerModo(admin){
+    esAdmin = admin;
+    $('panelAdmin').classList.toggle('on', admin);
+    activarEdicion(admin);
+    $('etiquetaModo').textContent = admin ? 'Modo administrador' : 'Modo usuario';
+    $('etiquetaModo').classList.toggle('admin', admin);
+    $('btnModo').textContent = admin ? 'Salir a modo usuario' : 'Acceso administrador';
+    if(admin){ pintarAdmin(); setTimeout(()=>$('panelAdmin').scrollIntoView({behavior:'smooth'}),50); }
+  }
+
+  $('btnModo').onclick = () => {
+    if(esAdmin){ ponerModo(false); window.scrollTo({top:0,behavior:'smooth'}); }
+    else { $('clave').value=''; $('msgClave').textContent=''; $('modalAdmin').classList.add('on'); $('clave').focus(); }
+  };
+  $('btnCancelar').onclick = () => $('modalAdmin').classList.remove('on');
+  function entrar(){
+    if($('clave').value === CLAVE_ADMIN){ $('modalAdmin').classList.remove('on'); ponerModo(true); }
+    else $('msgClave').textContent = 'Contraseña incorrecta.';
+  }
+  $('btnEntrar').onclick = entrar;
+  $('clave').addEventListener('keydown', e => { if(e.key==='Enter') entrar(); });
+
+  function pintarAdmin(){
+    const valor = productos.reduce((s,p)=>s+p.precio*p.stock,0);
+    const unidades = productos.reduce((s,p)=>s+p.stock,0);
+    const ventas = pedidos.reduce((s,p)=>s+p.total,0);
+    $('resumen').innerHTML = [
+      ['Productos', productos.length],
+      ['Unidades en inventario', unidades],
+      ['Valor del inventario', money(valor)],
+      ['Pedidos', pedidos.length],
+      ['Ventas totales', money(ventas)]
+    ].map(([t,v]) => `<div class="dato"><b style="font-size:1.4rem">${v}</b><small>${t}</small></div>`).join('');
+
+    $('tablaAdmin').innerHTML = '<tr><th>Ícono</th><th>Nombre</th><th>Descripción</th><th>Precio (RD$)</th><th>Cantidad</th><th></th></tr>' +
+      productos.map(p => `<tr>
+        <td><input data-c="emoji" data-id="${p.id}" value="${esc(p.emoji||'')}" style="width:56px"></td>
+        <td><input data-c="nombre" data-id="${p.id}" value="${esc(p.nombre)}"></td>
+        <td><textarea data-c="desc" data-id="${p.id}" style="min-height:110px;min-width:260px">${esc(p.desc)}</textarea></td>
+        <td><input data-c="precio" data-id="${p.id}" type="number" min="0" value="${p.precio}" style="width:90px"></td>
+        <td><input data-c="stock" data-id="${p.id}" type="number" min="0" value="${p.stock}" style="width:80px"></td>
+        <td><button class="btn rojo peq" data-del="${p.id}">Eliminar</button></td></tr>`).join('');
+
+    $('tablaPedidos').innerHTML = pedidos.length
+      ? '<tr><th>N.º</th><th>Fecha</th><th>Cliente</th><th>Dirección</th><th>Productos</th><th>Total</th></tr>' +
+        pedidos.map(p=>`<tr><td>${p.n}</td><td>${esc(p.fecha)}</td><td>${esc(p.cliente)}</td><td>${esc(p.dir)}</td><td>${esc(p.items)}</td><td>${money(p.total)}</td></tr>`).join('')
+      : '<tr><td>Aún no hay pedidos.</td></tr>';
+
+    $('tablaMensajes').innerHTML = mensajes.length
+      ? '<tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>Asunto</th><th>Mensaje</th></tr>' +
+        mensajes.map(m=>`<tr><td>${esc(m.fecha)}</td><td>${esc(m.nombre)}</td><td>${esc(m.correo)}</td><td>${esc(m.asunto)}</td><td>${esc(m.texto)}</td></tr>`).join('')
+      : '<tr><td>Aún no hay mensajes.</td></tr>';
+  }
+
+  $('tablaAdmin').addEventListener('change', e => {
+    const c = e.target.dataset.c; if(!c) return;
+    const p = productos.find(x => x.id == e.target.dataset.id);
+    p[c] = (c==='precio'||c==='stock') ? Math.max(0, Number(e.target.value)||0) : e.target.value;
+    // Ajustar carrito si el stock bajó
+    if(carrito[p.id] > p.stock){ if(p.stock<=0) delete carrito[p.id]; else carrito[p.id]=p.stock; }
+    salvar(); pintarProductos(); pintarCarrito(); pintarAdmin();
+  });
+  $('tablaAdmin').addEventListener('click', e => {
+    const id = e.target.dataset.del; if(!id) return;
+    if(!confirm('¿Eliminar este producto?')) return;
+    productos = productos.filter(p => p.id != id); delete carrito[id];
+    salvar(); pintarTodo();
+  });
+
+  $('btnAgregar').onclick = () => {
+    const nombre = $('nNombre').value.trim(), precio = Number($('nPrecio').value), stock = Number($('nStock').value);
+    if(!nombre || !(precio>=0) || $('nPrecio').value==='' || $('nStock').value===''){
+      $('msgAdmin').style.color='var(--rojo)'; $('msgAdmin').textContent=' Completa nombre, precio y cantidad.'; return;
+    }
+    const id = productos.reduce((m,p)=>Math.max(m,p.id),0) + 1;
+    productos.push({id, nombre, precio, stock, emoji: $('nEmoji').value || '☕', desc: $('nDesc').value.trim() || 'Sin descripción.'});
+    salvar();
+    ['nNombre','nPrecio','nStock','nDesc'].forEach(i => $(i).value='');
+    $('msgAdmin').style.color='var(--verde)'; $('msgAdmin').textContent=' ✅ Producto agregado.';
+    pintarTodo();
+  };
+
+  $('btnReset').onclick = () => {
+    if(!confirm('Esto borra productos, pedidos y mensajes y restaura los datos de ejemplo. ¿Continuar?')) return;
+    productos = JSON.parse(JSON.stringify(EJEMPLO)); pedidos = []; mensajes = []; carrito = {};
+    editables.forEach((e,i) => { e.innerHTML = originales[i]; });
+    guardar('cq_textos', {});
+    salvar(); pintarTodo();
+  };
+
+  /* ---------- Textos editables de la página ---------- */
+  const SEL = '.hero h1, .hero p, #historia h2, #historia .historia > div:first-child p, #historia .dato b, #historia .dato small, #tienda h2, #tienda .sub, #info h3, #info li span, #info li b, #info .caja > p, #contacto h2, #contacto .sub, footer';
+  const editables = Array.from(document.querySelectorAll(SEL));
+  const originales = editables.map(e => e.innerHTML);
+  (function(){
+    const t = leer('cq_textos', {});
+    editables.forEach((e,i) => { if(t[i] !== undefined) e.innerHTML = t[i]; });
+  })();
+  function guardarTextos(){
+    const t = {};
+    editables.forEach((e,i) => { if(e.innerHTML !== originales[i]) t[i] = e.innerHTML; });
+    guardar('cq_textos', t);
+  }
+  function activarEdicion(on){
+    document.body.classList.toggle('editando', on);
+    editables.forEach(e => on ? e.setAttribute('contenteditable','true') : e.removeAttribute('contenteditable'));
+  }
+  editables.forEach(e => {
+    e.addEventListener('input', guardarTextos);
+    e.addEventListener('paste', ev => {
+      ev.preventDefault();
+      const tx = (ev.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, tx);
+    });
+    e.addEventListener('keydown', ev => {
+      if(ev.key === 'Enter' && !e.matches('p, footer')) ev.preventDefault();
+    });
+  });
+
+  function pintarTodo(){ pintarProductos(); pintarCarrito(); if(esAdmin) pintarAdmin(); }
+  pintarTodo();
+})();
+</script>
+</body>
+</html>
